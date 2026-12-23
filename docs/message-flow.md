@@ -16,9 +16,9 @@ This page follows a question from a client to the agent and back.
 | `BUS` `recognizer_loop:utterance` or `ovos.utterance.handle` | `speak` messages, then `ovos.utterance.handled` | one for each session of the client |
 | `QUERY` or `CASCADE` | `speak` chunks, then `hive.query.complete` | a different one each time |
 
-The plugin never invents an A2A `contextId`. The agent assigns it, and the plugin sends it with the later utterances of the same session. It keeps the 1024 sessions that were used last. A `QUERY` has no session id.
+The plugin never invents an A2A `contextId`. The agent assigns it, and the plugin sends it with the later utterances of the same session. It keeps the 1024 sessions that were used last, in memory. A restart of hivemind-core forgets them. For a `QUERY`, hivemind-core gives the plugin no session id.
 
-Utterances of one session are sent in the order of arrival. Different sessions run in parallel, at most 16 at a time. A blank utterance is not sent to the agent.
+Utterances of one session are sent in the order of arrival. Different sessions run in parallel, at most 16 at a time. A blank utterance is not sent to the agent. When a client disconnects, its utterances that wait are dropped.
 
 Save this as `query.py`, next to the `ask.py` of the [README](../README.md#quickstart):
 
@@ -58,13 +58,11 @@ done.wait(30)
 client.close()
 ```
 
-```console
-$ python query.py "what is the capital of portugal"
-speak: echo[5c710499-8d0a-4f1b-a84f-a3db4e789bd1]: what is the capital of portugal
-hive.query.complete 
+```bash
+python query.py "what is the capital of portugal"
 ```
 
-The test agent puts the `contextId` in its answer.
+The test agent answers `echo[<contextId>]: <text>`. The script prints that answer after `speak:`, and then `hive.query.complete`.
 
 ## What is sent and received
 
@@ -72,27 +70,30 @@ The test agent puts the `contextId` in its answer.
 | :--- | :--- |
 | the utterance | one message with one text part, role `ROLE_USER` |
 | the language | `{"lang": ...}` in the message metadata |
-| agent message, task artifacts, artifact updates | the text of `speak` |
-| task status message, when there is no other text | the text of `speak` |
-| task state `FAILED`, `REJECTED` or `CANCELED` | an error sentence |
+| the text of `speak` | agent message, artifacts of the task, artifact updates |
+| the text of `speak`, with `streaming` | also each status message of the task |
+| the text of `speak`, when the task holds no artifact text | the status message of the task |
+| an error sentence | task state `FAILED`, `REJECTED` or `CANCELED` |
 
 ## An agent that asks a question back
 
-A task can stop in `TASK_STATE_INPUT_REQUIRED` or `TASK_STATE_AUTH_REQUIRED`. The client hears the question. The next utterance of the same session continues that task. After a `QUERY`, the next `QUERY` starts another conversation, so the agent does not get the answer in context.
+A task can stop in `TASK_STATE_INPUT_REQUIRED` or `TASK_STATE_AUTH_REQUIRED`. The client gets the question of the agent. The next utterance of the same session continues that task. After a `QUERY`, the next `QUERY` starts another conversation, so the agent does not get the answer in context.
 
 ## Failures
 
-The plugin answers a failure with a sentence. A `QUERY` with such an answer is complete, not declined, so the node does not pass it upstream.
+The plugin answers a failure with a sentence. The sentences are in English for each language. A `QUERY` with such an answer is complete, not declined, so hivemind-core does not pass it upstream.
 
 | Situation | Sentence |
 | :--- | :--- |
-| task failed | `Error contacting A2A agent: A2A task ended in TASK_STATE_FAILED: backend exploded` |
-| slower than `timeout` | `Error contacting A2A agent: Client Request timed out` |
+| the task failed (the text `fail` of the test agent) | `Error contacting A2A agent: A2A task ended in TASK_STATE_FAILED: backend exploded` |
+| no answer within `timeout` | `Error contacting A2A agent: Client Request timed out` |
+| the agent gives no text | `The A2A agent returned an empty response.` |
+| the agent gives no text, with `streaming` | `The A2A agent returned an empty streaming response.` |
 | no `agent_url` | `A2A agent not configured — no agent_url set.` |
-| agent card not readable, first question after start | `Error validating A2A agent at <agent_url>: could not fetch or parse its agent card (...)` |
-| agent not reachable, later questions | `Error contacting A2A agent: Network communication error fetching agent card from ...` |
+| agent not reachable or agent card not readable, first question after start | `Error validating A2A agent at <agent_url>: could not fetch or parse its agent card (...)` |
+| agent not reachable or agent card not readable, later questions | `Error contacting A2A agent: ...`, with the reason from the A2A library |
 
-A wrong path in `agent_url` gives the `Error validating` sentence with `HTTP 404`.
+When the server refuses the request for the card, the reason holds the HTTP status, for example `HTTP 404`.
 
 ---
 [← Configuration](configuration.md) · [Home](index.md) · [Access →](access.md)

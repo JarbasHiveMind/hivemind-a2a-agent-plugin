@@ -6,7 +6,8 @@ An agent protocol of hivemind-core that answers with an external A2A agent.
 
 - `hivemind_a2a_agent_plugin/__init__.py`: `A2AAgentProtocol` (utterances, `QUERY`, delivery to peers).
 - `hivemind_a2a_agent_plugin/_client.py`: `A2AClient`, a blocking client on `a2a-sdk`.
-- `tests/`: unit tests and `tests/a2a_agent.py`, a test agent; `tests/e2e/` runs nodes in process.
+- `tests/`: unit tests and `tests/a2a_agent.py`, a test agent.
+- `tests/e2e/`: tests that run a HiveMind topology in process.
 - `docs/`: start at `docs/index.md`.
 
 ## Set up and test
@@ -29,7 +30,7 @@ uv venv && uv pip install --prerelease=allow -e ".[test]"
 ## Contributions
 
 - Open a draft pull request against `dev`. Use conventional commits, with `feat:` only for a capability that a user can see.
-- Dependencies are floor pins in `pyproject.toml`, with no lock file and no install from git.
+- Dependencies are floor pins in `pyproject.toml`, with no lock file and no install from git. `httpx` also has a cap below 1.0.
 - Do not edit `version.py` or `CHANGELOG.md`.
 - A regression test fails without the fix and passes with it.
 - An agent opens every pull request and issue with a line that names its model and says that no person reviewed the text.

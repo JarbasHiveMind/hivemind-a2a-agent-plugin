@@ -23,7 +23,7 @@ The tests start a real `a2a-sdk` agent, `tests/a2a_agent.py`, in a subprocess. T
 
 ## Branches and releases
 
-Open a pull request against `dev`. A merge to `dev` publishes an alpha to PyPI and proposes the stable release. A push to `master` publishes a stable release. The workflows write `version.py`.
+Open a pull request against `dev`. A merge to `dev` publishes an alpha to PyPI and proposes the stable release. A merged pull request into `master` publishes a stable release. The workflows write `version.py`.
 
 ---
 [← Access](access.md) · [Home](index.md)

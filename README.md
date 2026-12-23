@@ -7,7 +7,7 @@ verify: python3 -c 'import re,json,pathlib;t=pathlib.Path("README.md").read_text
 see: docs/index.md
 -->
 
-`hivemind-a2a-agent-plugin` plugs into [hivemind-core](https://github.com/JarbasHiveMind/HiveMind-core) and answers for it: it sends each question of a client to an external agent that speaks the [Agent2Agent (A2A) protocol](https://a2a-protocol.org), and returns the answer as speech.
+`hivemind-a2a-agent-plugin` plugs into [hivemind-core](https://github.com/JarbasHiveMind/HiveMind-core) and answers for it: it sends each question of a client to an external agent that speaks the [Agent2Agent (A2A) protocol](https://a2a-protocol.org), and returns the answer to the client in `speak` messages.
 
 ## Install
 
@@ -15,7 +15,7 @@ see: docs/index.md
 uv pip install --prerelease=allow hivemind-core hivemind-a2a-agent-plugin
 ```
 
-The plugin needs Python 3.10 or later.
+The plugin needs Python 3.10 or later. hivemind-core needs Python 3.11 or later, so use 3.11 or later for the two packages together.
 
 ## Quickstart
 
@@ -39,7 +39,7 @@ For your own agent, `agent_url` is the part of its address before `/.well-known/
 }
 ```
 
-Add a client, save its identity, and start the node. `add-client` prints the access key and the password.
+Add a client, save its identity, and start hivemind-core. `add-client` prints the access key and the password. The `--allow` options let the client send an utterance. `listen` keeps the terminal.
 
 ```bash
 hivemind-core add-client --name kitchen \
@@ -74,6 +74,8 @@ for text in sys.argv[1:]:
 client.close()
 ```
 
+Run it in a second terminal:
+
 ```console
 $ python ask.py "remember lisbon" "recall"
 speak: stored
@@ -91,6 +93,7 @@ The second answer shows that the two utterances are one A2A conversation. The sc
 | [Message flow](docs/message-flow.md) | how questions reach the agent, how a conversation continues, and what a failure sounds like |
 | [Access](docs/access.md) | what a client may send |
 | [Development](docs/development.md) | tests and releases |
+| [HiveMind community docs: A2A server](https://jarbashivemind.github.io/HiveMind-community-docs/server/a2a-server/) | the plugin in a HiveMind setup |
 
 ## License
 

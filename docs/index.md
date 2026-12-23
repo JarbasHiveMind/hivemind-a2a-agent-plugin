@@ -9,6 +9,15 @@ see: ../README.md
 
 The plugin makes an A2A agent answer the clients of hivemind-core.
 
+```mermaid
+flowchart LR
+    client[Client] -- utterance --> core[hivemind-core]
+    core --> plugin[A2A agent plugin]
+    plugin -- A2A over HTTP --> agent[External agent]
+    agent -- answer --> plugin
+    plugin -- speak --> client
+```
+
 ## Quickstart
 
 With the `agent_protocol` block of the [README](../README.md#quickstart):
@@ -18,7 +27,7 @@ uv pip install --prerelease=allow hivemind-core hivemind-a2a-agent-plugin
 hivemind-core listen
 ```
 
-The log names the plugin and the agent:
+To send a first question, add a client as the [README](../README.md#quickstart) shows. The log of `listen` names the plugin and the agent:
 
 ```text
 Agent protocol: A2AAgentProtocol

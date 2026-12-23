@@ -7,7 +7,7 @@ An agent protocol of hivemind-core that answers with an external A2A agent.
 - `hivemind_a2a_agent_plugin/__init__.py`: `A2AAgentProtocol` (utterances, `QUERY`, delivery to peers).
 - `hivemind_a2a_agent_plugin/_client.py`: `A2AClient`, a blocking client on `a2a-sdk`.
 - `tests/`: unit tests and `tests/a2a_agent.py`, a test agent.
-- `tests/e2e/`: tests that run a HiveMind topology in process.
+- `tests/e2e/`: the plugin against the test agent, called directly (`test_e2e.py`) and in an in-process HiveMind topology (`test_hivescope_*.py`).
 - `docs/`: start at `docs/index.md`.
 
 ## Set up and test

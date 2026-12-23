@@ -18,7 +18,7 @@ This page follows a question from a client to the agent and back.
 
 The plugin never invents an A2A `contextId`. The agent assigns it, and the plugin sends it with the later utterances of the same session. It keeps the 1024 sessions that were used last, in memory. A restart of hivemind-core forgets them. For a `QUERY`, hivemind-core gives the plugin no session id.
 
-Utterances of one session are sent in the order of arrival. Different sessions run in parallel, at most 16 at a time. A blank utterance is not sent to the agent. When a client disconnects, its utterances that wait are dropped.
+The plugin queues `BUS` utterances. Those of one session are sent in the order of arrival. Different sessions run in parallel, at most 16 at a time. A blank `BUS` utterance is not sent to the agent. When a client disconnects, its `BUS` utterances that wait are dropped.
 
 Save this as `query.py`, next to the `ask.py` of the [README](../README.md#quickstart):
 

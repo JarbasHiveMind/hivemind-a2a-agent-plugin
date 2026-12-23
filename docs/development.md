@@ -19,7 +19,7 @@ uv pip install --prerelease=allow -e ".[test]"
 .venv/bin/pytest tests/
 ```
 
-The tests start a real `a2a-sdk` agent, `tests/a2a_agent.py`, in a subprocess. To try the plugin by hand, run `python tests/a2a_agent.py 9999`. The text `ask`, `fail`, `slow 5 hello` or `remember lisbon` selects what it does.
+The tests start a real `a2a-sdk` agent, `tests/a2a_agent.py`, in a subprocess. To try the plugin by hand, run `.venv/bin/python tests/a2a_agent.py 9999`. The text `ask`, `fail`, `slow 5 hello` or `remember lisbon` selects what it does.
 
 ## Branches and releases
 

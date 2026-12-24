@@ -22,7 +22,7 @@ For a client that exists, give its id:
 hivemind-core allow-msg ovos.utterance.handle recognizer_loop:utterance <client id>
 ```
 
-hivemind-core denies a message type that the client may not send. The `ask.py` of the [README](../README.md#quickstart) then prints:
+hivemind-core denies a message type that the client may not send. The `ask.py` of the [README](../README.md#quickstart) then prints this line for each question:
 
 ```text
 denied: acl_disallowed_type
